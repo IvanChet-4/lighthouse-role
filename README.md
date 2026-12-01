@@ -11,7 +11,14 @@ Ansible >= 2.16.3
 Role Variables
 --------------
 
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+
+|Переменная	|Значение по умолчанию	|Назначение|
+| -------------- | ------------- | -----------------------------------|
+|lighthouse_vcs	|"https://github.com/VKCOM/lighthouse.git"|	Ссылка на Git-репозиторий LightHouse, который модуль ansible.builtin.git клонирует на сервер.|
+|lighthouse_location_dir	|"/var/www/lighthouse"|	Директория на сервере, в которую будут скачаны файлы статики LightHouse (index.html, app.js и др.) и откуда Nginx будет их отдавать.|
+|lighthouse_access_log_name	|"lighthouse"|	Имя файла логов доступа Nginx (подставляется в шаблон конфига Nginx, например, /var/log/nginx/{{ lighthouse_access_log_name }}_access.log).|
+|nginx_user_name	|"root"|	Имя системного пользователя, от имени которого будут запускаться рабочие процессы Nginx (директива user в nginx.conf).|
+
 
 Dependencies
 ------------
