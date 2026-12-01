@@ -23,9 +23,21 @@ Example Playbook
 
 Including an example of how to use your role (for instance, with variables passed in as parameters) is always nice for users too:
 
-    - hosts: servers
-      roles:
-         - { role: username.rolename, x: 42 }
+```
+---
+- name: Install Lighthouse
+  hosts: lighthouse
+  pre_tasks:
+    - name: Install dependencies for Lighthouse
+      ansible.builtin.apt:
+        name:
+          - git
+          - nginx
+        state: present
+      become: true
+  roles:
+    - lighthouse-role
+```
 
 License
 -------
